@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="/public/styles.css" />
+</head>
+<body>
+  <%- include('partials/nav', { user }); %>
+  <main class="main">
+    <h1>Doctor Dashboard</h1>
+    <p>Hello, Dr. <%= user.name || user.email %>.</p>
+    <section class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm mt-4">
+      <h2 class="text-lg font-semibold mb-2 text-slate-900">Patients under your care</h2>
+      <% if ((patients||[]).length === 0) { %>
+        <p class="text-slate-500 italic">No patients assigned yet.</p>
+      <% } else { %>
+        <ul class="list-disc ml-6 text-slate-800">
+          <% patients.forEach(p => { %>
+            <li>
+              <a class="text-blue-700 hover:underline" href="/doctor/patients/<%= p.id %>">
+                <span class="font-semibold"><%= p.name || p.email %></span>
+              </a>
+              <span class="text-slate-500">(<%= p.email %>)</span>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

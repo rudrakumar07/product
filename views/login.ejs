@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Login</title>
+  <link rel="stylesheet" href="/public/styles-auth.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+  <div style="text-align:center; margin-bottom: 0.5rem; color:#9aa4b2; font-weight:700; letter-spacing:0.06em; text-transform:uppercase">Biomorph</div>
+      <h1>Welcome</h1>
+      <p class="subtitle">Sign in to continue</p>
+      <% if (typeof error !== 'undefined') { %>
+        <div class="alert"><%= error %></div>
+      <% } %>
+      <form method="POST" action="/login">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="••••••••" minlength="8" required />
+        </div>
+        <div class="field">
+          <label>Login as</label>
+          <div class="roles">
+            <label><input type="radio" name="role" value="patient" required /> Patient</label>
+            <label><input type="radio" name="role" value="doctor" /> Doctor</label>
+            <label><input type="radio" name="role" value="officer" /> Verify Officer</label>
+          </div>
+        </div>
+        <button class="btn" type="submit">Sign In</button>
+      </form>
+      <p id="signup-hint" class="subtitle" style="margin-top:1rem; display:none">New patient? <a href="/signup" class="link">Create an account</a></p>
+    </div>
+  </div>
+  <script src="/public/login.js"></script>
+</body>
+</html>

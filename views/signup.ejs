@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Signup</title>
+  <link rel="stylesheet" href="/public/styles-auth.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Create Patient Account</h1>
+      <p class="subtitle">Sign up as a patient</p>
+      <% if (typeof error !== 'undefined') { %>
+        <div class="alert"><%= error %></div>
+      <% } %>
+      <form method="POST" action="/signup">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" value="<%= (values && values.name) ? values.name : '' %>" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" value="<%= (values && values.email) ? values.email : '' %>" required />
+        </div>
+        <% if (Array.isArray(doctors) && doctors.length > 0) { %>
+        <div class="field">
+          <label for="assignedDoctorId">Choose your doctor</label>
+          <select id="assignedDoctorId" name="assignedDoctorId">
+            <% doctors.forEach(d => { %>
+              <option value="<%= d.id %>"><%= d.name || ('Doctor #' + d.id) %></option>
+            <% }) %>
+          </select>
+        </div>
+        <% } %>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="••••••••" minlength="8" required />
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" placeholder="••••••••" minlength="8" required />
+        </div>
+        <button class="btn" type="submit">Create Account</button>
+      </form>
+      <p class="subtitle" style="margin-top:1rem">Already have an account? <a href="/" class="link">Sign in</a></p>
+    </div>
+  </div>
+</body>
+</html>

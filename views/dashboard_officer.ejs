@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Officer Dashboard</title>
+  <link rel="stylesheet" href="/public/styles.css" />
+</head>
+<body>
+  <%- include('partials/nav', { user }); %>
+  <main class="ml-0">
+    <div class="mx-auto max-w-7xl px-4 py-6">
+      <h1 class="text-2xl font-bold text-slate-900">Organ Requests</h1>
+      <p class="text-slate-600 mb-4">Hello, <%= user.name || user.email %>.</p>
+      <% if (!orders || orders.length === 0) { %>
+        <p class="text-slate-500 italic">No organ requests.</p>
+      <% } else { %>
+        <div class="space-y-3">
+          <% orders.forEach(o => { %>
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-slate-900">Request #<%= o.id %> — <%= o.organ_type %></div>
+                <div class="text-slate-600 text-sm">
+                  Patient: <span class="font-medium"><%= o.patient_name || o.patient_email %></span>
+                  · Doctor: <span class="font-medium"><%= o.doctor_name || o.doctor_email || 'N/A' %></span>
+                  · Status: <span class="<%= o.status === 'pending' ? 'text-amber-600' : o.status === 'accepted' ? 'text-emerald-600' : 'text-rose-600' %>"><%= o.status %></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <% if (o.status === 'pending') { %>
+                  <form method="POST" action="/officer/orders/<%= o.id %>/accept">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                    <button class="inline-flex items-center justify-center rounded-lg bg-emerald-600 text-white font-semibold px-3 py-1.5 hover:bg-emerald-700 transition" type="submit">Accept</button>
+                  </form>
+                  <form method="POST" action="/officer/orders/<%= o.id %>/reject">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                    <button class="inline-flex items-center justify-center rounded-lg bg-rose-600 text-white font-semibold px-3 py-1.5 hover:bg-rose-700 transition" type="submit">Reject</button>
+                  </form>
+                <% } else { %>
+                  <span class="chip <%= o.status === 'accepted' ? 'chip-ok' : 'chip-warn' %>"><%= o.status %></span>
+                <% } %>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>
